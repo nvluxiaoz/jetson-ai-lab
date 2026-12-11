@@ -43,6 +43,23 @@ supported_inference_engines:
         --runtime=nvidia --network host \
         vllm/vllm-openai:latest \
         RedHatAI/Qwen3-4B-quantized.w4a16
+  - engine: "TensorRT Edge-LLM"
+    type: "Python Wheel"
+    modules_supported:
+      - thor_t5000
+      - thor_t4000
+      - orin_agx_64
+      - orin_nx_16
+      - orin_nano_8
+    install_command: |-
+      python3 -m venv --system-site-packages .venv-edgellm
+      source .venv-edgellm/bin/activate
+      python -m pip install --upgrade pip
+      python -m pip install "tensorrt-edgellm[runtime]"
+    serve_command_thor: >-
+      trtedge serve llmat/Qwen3-4B-Instruct-2507-NVFP4 --enable-auto-tool-choice
+    serve_command_orin: >-
+      trtedge serve Qwen/Qwen3-4B-AWQ --enable-auto-tool-choice
 ---
 
 Qwen3 is Alibaba Cloud's latest generation of large language models, offering state-of-the-art performance across a wide range of tasks. The Qwen3 4B model provides an excellent balance of capability and efficiency for edge deployment.

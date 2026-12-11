@@ -1,5 +1,4 @@
 import { getCollection } from 'astro:content';
-import { readFileSync } from 'node:fs';
 import { getSupportedInferenceEngines, sortEnginesForUi } from './modelFrontmatterAdapter';
 import { JETSON_MATRIX_MODULES, serveCommandForMatrixCell } from './inferenceCommands';
 
@@ -31,7 +30,6 @@ export interface Recipe {
 	quant: string | null;
 	setup: string | null;
 	command: string;
-	checkpoint: string | null;
 	sd: SdInfo | null;
 	commandNoSd: string | null;
 }
@@ -50,6 +48,8 @@ const SD_METHOD_LABEL: Record<string, string> = {
 	dspark: 'DSpark',
 	dflash: 'DFlash',
 	'draft-dflash': 'DFlash',
+	domino: 'Domino',
+	jetspec: 'JetSpec',
 	eagle: 'EAGLE',
 	eagle3: 'EAGLE-3',
 	ngram: 'N-gram',
@@ -241,20 +241,13 @@ function detectQuant(cmd: string): string | null {
 	if (/mxfp4/.test(c)) return 'MXFP4';
 	if (/fp8/.test(c) && !/kv-cache-dtype fp8/.test(c)) return 'FP8';
 	if (/w4a16|awq|gptq|quantized\.w4/.test(c)) return 'W4A16';
+	if (/\bint4\b|[-_]int4\b/.test(c)) return 'INT4';
 	const gguf = cmd.match(/:(Q\d[\w_]*|UD-[\w_]+|IQ[\w_]+)/i) ??
 		cmd.match(/[-_.]((?:UD-)?(?:Q\d_[A-Z0-9_]*?|IQ\d[A-Z0-9_]*?))(?:-\d{5}-of-\d{5})?\.gguf\b/i);
 	if (gguf) return `GGUF ${gguf[1].toUpperCase()}`;
 	if (/gguf/.test(c)) return 'GGUF';
 	if (/bf16/.test(c)) return 'BF16';
 	return null;
-}
-
-function readHelperHead(path: string): string {
-	try {
-		return readFileSync(new URL(`../../public/${path}`, import.meta.url), 'utf8').split('\n').slice(0, 20).join('\n');
-	} catch {
-		return '';
-	}
 }
 
 const ENGINE_NAME: Record<string, string> = { 'TensorRT Edge-LLM': 'Edge-LLM' };
@@ -284,16 +277,13 @@ export async function getRecipeModels(): Promise<RecipeModel[]> {
 				const command = formatShell(withToken.command);
 
 				const sd = detectSd(command);
-				const helper = (withToken.setup ?? '').match(/jetson-ai-lab\.com\/(code-samples\/[\w./-]+\.sh)/)?.[1];
-				const helperHead = helper ? readHelperHead(helper) : '';
 				recipes.push({
 					engine: engineName,
 					deviceId: dev.id,
 					platform: dev.platform,
-					quant: detectQuant(command) ?? (helperHead ? detectQuant(helperHead) : null),
+					quant: detectQuant(command),
 					setup,
 					command,
-					checkpoint: helperHead.match(/^readonly MODEL_ID='([^']+)'/m)?.[1] ?? null,
 					sd,
 					commandNoSd: sd ? stripSd(command) : null,
 				});

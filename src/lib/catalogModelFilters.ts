@@ -57,7 +57,7 @@ function inferEngineUiIdsFromOneShot(o: OneShotForRunModal | undefined): string[
 		{ id: 'ollama', re: /\boolama\b/i },
 		{ id: 'vllm', re: /\bvllm\b/i },
 		{ id: 'llamacpp', re: /\b(llama\.cpp|llamacpp)\b/i },
-		{ id: 'edgemllm', re: /\b(edge[\s-]?llm|edgemllm|tensorrt[\s-]?llm|trt_llm)\b/i },
+		{ id: 'edgemllm', re: /\b(trtedge|edge[\s-]?llm|edgemllm|tensorrt[\s-]?edgellm|tensorrt[\s-]?llm|trt_llm)\b/i },
 	];
 	for (const { id, re } of checks) {
 		if (re.test(text)) found.add(id);

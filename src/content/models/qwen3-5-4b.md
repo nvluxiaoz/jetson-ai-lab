@@ -37,6 +37,23 @@ supported_inference_engines:
       sudo docker run -it --rm --pull always --runtime=nvidia --network host -v ~/.cache/huggingface:/root/.cache/huggingface -v ~/.cache/vllm:/root/.cache/vllm vllm/vllm-openai:latest RedHatAI/Qwen3.5-4B-quantized.w4a16 --max-model-len 8192 --gpu-memory-utilization 0.7 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
     serve_command_thor: >-
       sudo docker run -it --rm --pull always --runtime=nvidia --network host -v ~/.cache/huggingface:/root/.cache/huggingface -v ~/.cache/vllm:/root/.cache/vllm vllm/vllm-openai:latest AxionML/Qwen3.5-4B-NVFP4 --max-model-len 8192 --gpu-memory-utilization 0.7 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
+  - engine: "TensorRT Edge-LLM"
+    type: "Python Wheel"
+    modules_supported:
+      - thor_t5000
+      - thor_t4000
+      - orin_agx_64
+      - orin_nx_16
+      - orin_nano_8
+    install_command: |-
+      python3 -m venv --system-site-packages .venv-edgellm
+      source .venv-edgellm/bin/activate
+      python -m pip install --upgrade pip
+      python -m pip install "tensorrt-edgellm[runtime]"
+    serve_command_thor: >-
+      trtedge serve AxionML/Qwen3.5-4B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-4B-DFlash"}'
+    serve_command_orin: >-
+      trtedge serve RedHatAI/Qwen3.5-4B-quantized.w4a16 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-4B-DFlash"}'
 ---
 
 Qwen3.5 4B offers a balanced point in the Qwen3.5 family for local multimodal instruction following, visual understanding, and agent-style workloads on Jetson.

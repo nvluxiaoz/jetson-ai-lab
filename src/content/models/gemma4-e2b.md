@@ -76,6 +76,22 @@ serving:
         --lazy-mode on \
         --load-mode mmap \
         --cache-ram 0
+    - engine: "TensorRT Edge-LLM"
+      type: "Python Wheel"
+      modules_supported:
+        - thor_t5000
+        - thor_t4000
+        - orin_agx_64
+        - orin_nx_16
+      install_command: |-
+        python3 -m venv --system-site-packages .venv-edgellm
+        source .venv-edgellm/bin/activate
+        python -m pip install --upgrade pip
+        python -m pip install "tensorrt-edgellm[runtime]"
+      serve_command_thor: >-
+        trtedge serve bg-digitalservices/Gemma-4-E2B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E2B-it-assistant","num_speculative_tokens":3}'
+      serve_command_orin: >-
+        trtedge serve google/gemma-4-E2B-it-qat-w4a16-ct --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E2B-it-assistant","num_speculative_tokens":3}'
 ---
 
 Gemma 4 E2B is the smallest variant in the Gemma 4 family. Google positions E2B as an edge-first model for low-latency, low-memory deployments where efficiency matters more than absolute model size.

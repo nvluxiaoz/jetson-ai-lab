@@ -53,6 +53,7 @@ const ENGINE_ORDER: Record<string, number> = {
 	sglang: 1,
 	llamacpp: 2,
 	ollama: 3,
+	edgemllm: 4,
 	edgellm: 4,
 };
 
