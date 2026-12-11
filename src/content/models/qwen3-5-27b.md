@@ -47,9 +47,9 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve AxionML/Qwen3.5-27B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-27B-DFlash"}'
+      trtedge serve AxionML/Qwen3.5-27B-NVFP4 --enable-auto-tool-choice
     serve_command_orin: >-
-      trtedge serve cyankiwi/Qwen3.5-27B-AWQ-4bit --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-27B-DFlash"}'
+      trtedge serve cyankiwi/Qwen3.5-27B-AWQ-4bit --enable-auto-tool-choice
 ---
 
 Qwen3.5 27B is a dense language model from Alibaba Cloud's Qwen3.5 family. With 27 billion parameters, it delivers strong performance across complex reasoning, coding, and language understanding tasks.

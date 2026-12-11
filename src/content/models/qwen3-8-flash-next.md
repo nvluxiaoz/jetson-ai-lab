@@ -54,7 +54,7 @@ serving:
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve nvidia/Qwen3.8-Flash-Next-NVFP4 --ple-residency cached --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"incoai/Qwen3.8-Flash-Next-DFlash2"}'
+        trtedge serve nvidia/Qwen3.8-Flash-Next-NVFP4 --ple-residency cached --ple-cache-slots 4097 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"incoai/Qwen3.8-Flash-Next-DFlash2"}'
 ---
 
 [Qwen3.8 Flash Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) is Qwen's vision-language mixture-of-experts model for reasoning, coding, and tool use. It has 125B language-model parameters with 6B activated per token, plus 51B n-gram embedding parameters. Its native context window is 262,144 tokens.

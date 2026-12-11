@@ -91,7 +91,7 @@ serving:
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve RadixArk/Muse-Glimmer-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"incoai/Muse-Glimmer-30B-DFlash2"}'
+        trtedge serve nvidia/Muse-Glimmer-30B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"incoai/Muse-Glimmer-30B-DFlash2"}'
       serve_command_orin: >-
         trtedge serve RedHatAI/Muse-Glimmer-30B-INT4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"incoai/Muse-Glimmer-30B-DFlash2"}'
 ---

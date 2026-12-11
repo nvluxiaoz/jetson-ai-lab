@@ -59,7 +59,7 @@ supported_inference_engines:
     serve_command_thor: >-
       trtedge serve llmat/Qwen3-4B-Instruct-2507-NVFP4 --enable-auto-tool-choice
     serve_command_orin: >-
-      trtedge serve Qwen/Qwen3-4B-AWQ --enable-auto-tool-choice
+      trtedge serve RedHatAI/Qwen3-4B-quantized.w4a16 --enable-auto-tool-choice
 ---
 
 Qwen3 is Alibaba Cloud's latest generation of large language models, offering state-of-the-art performance across a wide range of tasks. The Qwen3 4B model provides an excellent balance of capability and efficiency for edge deployment.

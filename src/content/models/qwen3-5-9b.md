@@ -49,9 +49,9 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve AxionML/Qwen3.5-9B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-9B-DFlash"}'
+      trtedge serve AxionML/Qwen3.5-9B-NVFP4 --enable-auto-tool-choice
     serve_command_orin: >-
-      trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-9B-DFlash"}'
+      trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 --enable-auto-tool-choice
 ---
 
 Qwen3.5 9B is a dense vision-language model in the Qwen3.5 family aimed at stronger reasoning, visual understanding, and agentic behavior on Jetson. This entry uses a W4A16 checkpoint on Jetson Orin and an NVFP4 checkpoint on Jetson Thor.

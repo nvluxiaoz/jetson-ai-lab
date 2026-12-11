@@ -55,7 +55,7 @@ supported_inference_engines:
     serve_command_thor: >-
       trtedge serve nvidia/Qwen3-30B-A3B-NVFP4 --enable-auto-tool-choice
     serve_command_orin: >-
-      trtedge serve Qwen/Qwen3-30B-A3B-GPTQ-Int4 --enable-auto-tool-choice
+      trtedge serve RedHatAI/Qwen3-30B-A3B-quantized.w4a16 --enable-auto-tool-choice
 ---
 
 Qwen3 30B-A3B is a Mixture-of-Experts (MoE) model from Alibaba Cloud's Qwen3 family. It features 30 billion total parameters with only 3 billion active during inference, providing excellent performance with improved efficiency.

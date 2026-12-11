@@ -68,7 +68,7 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve miike-ai/Llama-3.2-3B-Instruct-FP4
+      trtedge serve espressor/meta-llama.Llama-3.2-3B-Instruct_W4A16
     serve_command_orin: >-
       trtedge serve espressor/meta-llama.Llama-3.2-3B-Instruct_W4A16
 one_shot_inference:

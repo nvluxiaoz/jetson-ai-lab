@@ -65,7 +65,7 @@ serving:
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve nvidia/Gemma-4-26B-A4B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/gemma-4-26B-A4B-it-DFlash"}'
+        trtedge serve RedHatAI/gemma-4-26B-A4B-it-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/gemma-4-26B-A4B-it-DFlash"}'
       serve_command_orin: >-
         trtedge serve cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/gemma-4-26B-A4B-it-DFlash"}'
 ---

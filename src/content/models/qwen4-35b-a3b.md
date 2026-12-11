@@ -84,7 +84,7 @@ serving:
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve RadixArk/Qwen4-35B-A3B-NVFP4 --ple-residency cached --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"RadixArk/Qwen4-35B-A3B-Dflash2"}'
+        trtedge serve RadixArk/Qwen4-35B-A3B-NVFP4 --ple-residency cached --ple-cache-slots 4097 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"RadixArk/Qwen4-35B-A3B-Dflash2"}'
 ---
 
 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) is Alibaba's open-weight multimodal Mixture-of-Experts model with 35B total parameters (3B active per token), a 20B n-gram embedding table, and a 2B multi-token prediction (MTP) head. It combines linear attention (Gated DeltaNet) and sparse attention (Qwen Sparse Attention) for a 1M-token native context window, and accepts text, images, and video as input.

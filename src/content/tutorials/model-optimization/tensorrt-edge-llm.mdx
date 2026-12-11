@@ -73,6 +73,7 @@ Run `trtedge serve <hf-checkpoint>` directly on your Jetson. On the first launch
 ```bash
 trtedge serve RadixArk/Qwen4-35B-A3B-NVFP4 \
   --ple-residency cached \
+  --ple-cache-slots 4097 \
   --enable-auto-tool-choice \
   --speculative-config '{"method":"dflash","model":"RadixArk/Qwen4-35B-A3B-Dflash2"}'
 ```
@@ -82,6 +83,7 @@ You can also use Qwen4's embedded MTP head instead of DFlash2:
 ```bash
 trtedge serve RadixArk/Qwen4-35B-A3B-NVFP4 \
   --ple-residency cached \
+  --ple-cache-slots 4097 \
   --enable-auto-tool-choice \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ```
@@ -112,11 +114,12 @@ trtedge serve RedHatAI/Qwen3.8-27B-INT4 \
 ```bash
 trtedge serve nvidia/Qwen3.8-Flash-Next-NVFP4 \
   --ple-residency cached \
+  --ple-cache-slots 4097 \
   --enable-auto-tool-choice \
   --speculative-config '{"method":"dflash","model":"incoai/Qwen3.8-Flash-Next-DFlash2"}'
 ```
 
-> On Jetson Thor, `--ple-residency cached` is required for Qwen3.8 Flash Next so its 47.7 GiB n-gram embedding table stays cached instead of fully resident in GPU memory.
+> On Jetson Thor, `--ple-residency cached --ple-cache-slots 4097` is required for Qwen3.8 Flash Next so its 47.7 GiB n-gram embedding table stays cached instead of fully resident in GPU memory.
 
 See [Qwen3.8 27B](/models/qwen3-8-27b) and [Qwen3.8 Flash Next](/models/qwen3-8-flash-next).
 
@@ -160,10 +163,10 @@ trtedge serve AxionML/Qwen3.5-35B-A3B-NVFP4 \
   --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
 ```
 
-**Qwen3.5 35B-A3B on Jetson AGX Orin 64GB (GPTQ INT4 + DFlash):**
+**Qwen3.5 35B-A3B on Jetson AGX Orin 64GB (AWQ 4-bit + DFlash):**
 
 ```bash
-trtedge serve Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 \
+trtedge serve cyankiwi/Qwen3.5-35B-A3B-AWQ-4bit \
   --enable-auto-tool-choice \
   --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
 ```
@@ -171,15 +174,11 @@ trtedge serve Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 \
 **Qwen3.5 9B / 4B / 0.8B (Thor & Orin):**
 
 ```bash
-# Jetson Thor (NVFP4 + DFlash)
-trtedge serve AxionML/Qwen3.5-9B-NVFP4 \
-  --enable-auto-tool-choice \
-  --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-9B-DFlash"}'
+# Jetson Thor (NVFP4)
+trtedge serve AxionML/Qwen3.5-9B-NVFP4 --enable-auto-tool-choice
 
-# Jetson Orin (W4A16 + DFlash)
-trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 \
-  --enable-auto-tool-choice \
-  --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-9B-DFlash"}'
+# Jetson Orin (W4A16)
+trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 --enable-auto-tool-choice
 
 # Compact 0.8B VLM on Jetson Thor (NVFP4)
 trtedge serve AxionML/Qwen3.5-0.8B-NVFP4 --enable-auto-tool-choice
@@ -324,7 +323,7 @@ trtedge chat nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 \
 | `--enable-context-reuse` | off | Reuse KV-cache prefixes across multi-turn requests |
 | `--enable-auto-tool-choice` | off | Allow automatic tool selection (parsers default to `--tool-call-parser auto` and `--reasoning-parser auto`) |
 | `--speculative-config` | off | JSON speculator config (`mtp`, `dflash`, `dspark`, `eagle3`, `domino`, `jetspec`) |
-| `--ple-residency cached` | `resident` | Stream large per-layer embedding tables (required on Thor for Qwen3.8 Flash Next; lowers memory on Qwen4 35B-A3B) |
+| `--ple-residency cached --ple-cache-slots 4097` | `resident` | Stream large per-layer embedding tables (`--ple-cache-slots` >= 2 required when cached; required on Thor for Qwen3.8 Flash Next and recommended on Qwen4 35B-A3B) |
 | `--allowed-local-media-path` | unset | Allow local image/video/audio file paths under a specific directory |
 
 Run `trtedge serve --help` to inspect every flag supported by your installed wheel.

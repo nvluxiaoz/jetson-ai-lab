@@ -49,7 +49,7 @@ supported_inference_engines:
     serve_command_thor: >-
       trtedge serve AxionML/Qwen3.5-35B-A3B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
     serve_command_orin: >-
-      trtedge serve Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
+      trtedge serve cyankiwi/Qwen3.5-35B-A3B-AWQ-4bit --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
 ---
 
 Qwen3.5 35B-A3B is a Mixture-of-Experts (MoE) model from Alibaba Cloud's Qwen3.5 family. It features 35 billion total parameters with only 3 billion active during inference, delivering strong performance with excellent efficiency on edge devices.

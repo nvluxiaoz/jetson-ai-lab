@@ -57,7 +57,7 @@ supported_inference_engines:
     serve_command_thor: >-
       trtedge serve nvidia/Qwen3-8B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"RedHatAI/Qwen3-8B-speculator.dflash2"}'
     serve_command_orin: >-
-      trtedge serve Qwen/Qwen3-8B-AWQ --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"RedHatAI/Qwen3-8B-speculator.dflash2"}'
+      trtedge serve RedHatAI/Qwen3-8B-quantized.w4a16 --enable-auto-tool-choice --speculative-config '{"method":"dflash","model":"RedHatAI/Qwen3-8B-speculator.dflash2"}'
 ---
 
 Qwen3 8B is a more powerful variant in Alibaba Cloud's latest generation of large language models. With 8 billion parameters, it offers enhanced capabilities while remaining deployable on edge devices.
