@@ -89,9 +89,9 @@ serving:
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve bg-digitalservices/Gemma-4-E2B-it-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E2B-it-assistant","num_speculative_tokens":3}'
+        trtedge serve google/gemma-4-E2B-it --enable-auto-tool-choice
       serve_command_orin: >-
-        trtedge serve google/gemma-4-E2B-it-qat-w4a16-ct --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E2B-it-assistant","num_speculative_tokens":3}'
+        trtedge serve google/gemma-4-E2B-it --enable-auto-tool-choice
 ---
 
 Gemma 4 E2B is the smallest variant in the Gemma 4 family. Google positions E2B as an edge-first model for low-latency, low-memory deployments where efficiency matters more than absolute model size.

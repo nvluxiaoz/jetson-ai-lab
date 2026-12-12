@@ -171,20 +171,28 @@ trtedge serve cyankiwi/Qwen3.5-35B-A3B-AWQ-4bit \
   --speculative-config '{"method":"dflash","model":"z-lab/Qwen3.5-35B-A3B-DFlash"}'
 ```
 
-**Qwen3.5 9B / 4B / 0.8B (Thor & Orin):**
+**Qwen3.5 27B / 9B / 4B / 0.8B with native MTP (Thor & Orin):**
 
 ```bash
-# Jetson Thor (NVFP4)
-trtedge serve AxionML/Qwen3.5-9B-NVFP4 --enable-auto-tool-choice
+# Qwen3.5 27B on Jetson Thor (official FP8 + native MTP)
+trtedge serve Qwen/Qwen3.5-27B-FP8 \
+  --enable-auto-tool-choice \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 
-# Jetson Orin (W4A16)
-trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 --enable-auto-tool-choice
+# Qwen3.5 9B on Jetson Thor (NVFP4 + native MTP)
+trtedge serve AxionML/Qwen3.5-9B-NVFP4 \
+  --enable-auto-tool-choice \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 
-# Compact 0.8B VLM on Jetson Thor (NVFP4)
-trtedge serve AxionML/Qwen3.5-0.8B-NVFP4 --enable-auto-tool-choice
+# Qwen3.5 9B on Jetson Orin (W4A16 + native MTP)
+trtedge serve RedHatAI/Qwen3.5-9B-quantized.w4a16 \
+  --enable-auto-tool-choice \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 
-# Compact 0.8B VLM on Jetson Orin (BF16, Orin Nano 8GB+)
-trtedge serve Qwen/Qwen3.5-0.8B --enable-auto-tool-choice
+# Compact 0.8B VLM on Jetson Thor & Orin Nano 8GB+ (BF16 + native MTP)
+trtedge serve Qwen/Qwen3.5-0.8B \
+  --enable-auto-tool-choice \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ```
 
 See [Qwen3.5 35B-A3B](/models/qwen3-5-35b-a3b), [Qwen3.5 27B](/models/qwen3-5-27b), [Qwen3.5 9B](/models/qwen3-5-9b), [Qwen3.5 4B](/models/qwen3-5-4b), and [Qwen3.5 0.8B](/models/qwen3-5-0-8b).

@@ -47,16 +47,15 @@ supported_inference_engines:
       - thor_t5000
       - thor_t4000
       - orin_agx_64
-      - orin_nx_16
     install_command: |-
       python3 -m venv --system-site-packages .venv-edgellm
       source .venv-edgellm/bin/activate
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve nm-testing/Qwen3-VL-8B-Instruct-NVFP4
+      trtedge serve Qwen/Qwen3-VL-8B-Instruct
     serve_command_orin: >-
-      trtedge serve cpatonn/Qwen3-VL-8B-Instruct-AWQ-4bit
+      trtedge serve Qwen/Qwen3-VL-8B-Instruct
 ---
 
 Meet Qwen3-VL — the most powerful vision-language model in the Qwen series to date.

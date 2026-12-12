@@ -51,9 +51,9 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve AxionML/Qwen3.5-0.8B-NVFP4 --enable-auto-tool-choice
+      trtedge serve Qwen/Qwen3.5-0.8B --enable-auto-tool-choice --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
     serve_command_orin: >-
-      trtedge serve Qwen/Qwen3.5-0.8B --enable-auto-tool-choice
+      trtedge serve Qwen/Qwen3.5-0.8B --enable-auto-tool-choice --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ---
 
 Qwen3.5 0.8B is the smallest vision-language model in the Qwen3.5 lineup. It is designed for lightweight local multimodal inference, fast iteration, and efficient Jetson deployment.

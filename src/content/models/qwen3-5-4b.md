@@ -51,9 +51,9 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve AxionML/Qwen3.5-4B-NVFP4 --enable-auto-tool-choice
+      trtedge serve AxionML/Qwen3.5-4B-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
     serve_command_orin: >-
-      trtedge serve RedHatAI/Qwen3.5-4B-quantized.w4a16 --enable-auto-tool-choice
+      trtedge serve RedHatAI/Qwen3.5-4B-quantized.w4a16 --enable-auto-tool-choice --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ---
 
 Qwen3.5 4B offers a balanced point in the Qwen3.5 family for local multimodal instruction following, visual understanding, and agent-style workloads on Jetson.

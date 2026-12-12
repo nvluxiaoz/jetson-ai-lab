@@ -82,16 +82,15 @@ serving:
         - thor_t5000
         - thor_t4000
         - orin_agx_64
-        - orin_nx_16
       install_command: |-
         python3 -m venv --system-site-packages .venv-edgellm
         source .venv-edgellm/bin/activate
         python -m pip install --upgrade pip
         python -m pip install "tensorrt-edgellm[runtime]"
       serve_command_thor: >-
-        trtedge serve bg-digitalservices/Gemma-4-E4B-it-NVFP4 --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E4B-it-assistant","num_speculative_tokens":3}'
+        trtedge serve google/gemma-4-E4B-it --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E4B-it-assistant","num_speculative_tokens":3}'
       serve_command_orin: >-
-        trtedge serve google/gemma-4-E4B-it-qat-w4a16-ct --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E4B-it-assistant","num_speculative_tokens":3}'
+        trtedge serve google/gemma-4-E4B-it --enable-auto-tool-choice --speculative-config '{"method":"mtp","model":"google/gemma-4-E4B-it-assistant","num_speculative_tokens":3}'
 ---
 
 Gemma 4 E4B is a lightweight Gemma 4 model that can be served locally on Jetson with `llama.cpp`. In Google's launch material, E4B is framed as the stronger edge-focused sibling to E2B, combining on-device efficiency with materially better coding, reasoning, and multimodal performance.

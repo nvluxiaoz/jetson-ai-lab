@@ -57,7 +57,7 @@ supported_inference_engines:
       python -m pip install --upgrade pip
       python -m pip install "tensorrt-edgellm[runtime]"
     serve_command_thor: >-
-      trtedge serve llmat/Qwen3-4B-Instruct-2507-NVFP4 --enable-auto-tool-choice
+      trtedge serve RedHatAI/Qwen3-4B-quantized.w4a16 --enable-auto-tool-choice
     serve_command_orin: >-
       trtedge serve RedHatAI/Qwen3-4B-quantized.w4a16 --enable-auto-tool-choice
 ---
